@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 interface TOCItem {
   id: string;
@@ -12,26 +12,31 @@ interface TableOfContentsProps {
   content: string;
 }
 
+function parseHeadings(content: string): TOCItem[] {
+  const items: TOCItem[] = [];
+
+  for (const line of content.split('\n')) {
+    const match = /^(#{2,3})\s+(.+?)\s*$/.exec(line);
+    if (!match) continue;
+    const text = match[2].replace(/[*_`]/g, '').trim();
+    if (!text) continue;
+    items.push({
+      id: text.toLowerCase().replace(/[^\w\s-]/g, '').replace(/\s+/g, '-'),
+      text,
+      level: match[1].length,
+    });
+  }
+
+  return items;
+}
+
 export function TableOfContents({ content }: TableOfContentsProps) {
-  const [headings, setHeadings] = useState<TOCItem[]>([]);
-  const [activeId, setActiveId] = useState<string>('');
+  const headings = useMemo(() => parseHeadings(content), [content]);
+  const [activeId, setActiveId] = useState('');
 
   useEffect(() => {
-    // Parse headings from content (would be done server-side in production)
-    const parser = new DOMParser();
-    const doc = parser.parseFromString(content, 'text/html');
-    const elements = doc.querySelectorAll('h2, h3');
+    if (headings.length === 0) return;
 
-    const items: TOCItem[] = Array.from(elements).map((el) => ({
-      id: el.id || el.textContent?.toLowerCase().replace(/\s+/g, '-') || '',
-      text: el.textContent || '',
-      level: parseInt(el.tagName.charAt(1)),
-    }));
-
-    setHeadings(items);
-  }, [content]);
-
-  useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {

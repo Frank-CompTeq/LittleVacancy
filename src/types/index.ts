@@ -93,6 +93,7 @@ export interface SiteConfig {
   description: string;
   url: string;
   ogImage: string;
+  email: string;
   links: {
     twitter?: string;
     instagram?: string;

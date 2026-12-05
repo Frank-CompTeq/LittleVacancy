@@ -2,10 +2,13 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
-import { mainNavigation, siteConfig } from '@/lib/config';
+import type { NavigationItem } from '@/types';
 
-export function Header() {
+interface HeaderProps {
+  navigation: NavigationItem[];
+}
+
+export function Header({ navigation }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
 
@@ -25,7 +28,7 @@ export function Header() {
 
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center gap-8">
-            {mainNavigation.map((item) => (
+            {navigation.map((item) => (
               <div
                 key={item.label}
                 className="relative"
@@ -74,11 +77,11 @@ export function Header() {
             ))}
           </div>
 
-          {/* Search Button (Desktop) */}
           <div className="hidden lg:flex items-center gap-4">
-            <button
+            <Link
+              href="/search"
               className="p-2 text-gray-600 hover:text-primary transition-colors"
-              aria-label="Search"
+              aria-label="Search guides"
             >
               <svg
                 className="w-5 h-5"
@@ -93,9 +96,9 @@ export function Header() {
                   d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
                 />
               </svg>
-            </button>
-            <Link href="/newsletter" className="btn btn-accent">
-              Subscribe
+            </Link>
+            <Link href="/articles" className="btn btn-accent">
+              Guides
             </Link>
           </div>
 
@@ -140,7 +143,7 @@ export function Header() {
         {/* Mobile Menu */}
         {mobileMenuOpen && (
           <div className="lg:hidden py-4 border-t border-gray-100 animate-fade-in-up">
-            {mainNavigation.map((item) => (
+            {navigation.map((item) => (
               <div key={item.label} className="py-2">
                 <Link
                   href={item.href}
@@ -167,11 +170,18 @@ export function Header() {
             ))}
             <div className="pt-4 mt-4 border-t border-gray-100">
               <Link
-                href="/newsletter"
-                className="btn btn-accent w-full"
+                href="/search"
+                className="block py-2 text-gray-800 font-medium hover:text-primary"
                 onClick={() => setMobileMenuOpen(false)}
               >
-                Subscribe
+                Search
+              </Link>
+              <Link
+                href="/articles"
+                className="btn btn-accent w-full mt-4"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Guides
               </Link>
             </div>
           </div>

@@ -3,16 +3,13 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { PageHeader } from '@/components/shared';
 import { getAllHubCities } from '@/lib/content';
-import { siteConfig } from '@/lib/config';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Find Getaways From Your City',
-  description: 'Discover weekend getaways and short trips from major cities across North America. Find the perfect escape within driving distance.',
-  openGraph: {
-    title: `Find Getaways From Your City | ${siteConfig.name}`,
-    description: 'Discover weekend getaways from major cities across North America.',
-  },
-};
+  description: 'Weekend getaways from the departure cities LittleVacancy currently covers.',
+  path: '/from',
+});
 
 export default function FromPage() {
   const hubCities = getAllHubCities();
@@ -21,13 +18,12 @@ export default function FromPage() {
     <>
       <PageHeader
         title="Find Getaways From Your City"
-        description="Select your city to discover weekend trips and short getaways within driving distance. All destinations perfect for 2-4 day escapes."
+        description="Pick a departure city to see short trips we have written up from there."
         badge="Where are you?"
       />
 
       <section className="section">
         <div className="container mx-auto px-4 md:px-8">
-          {/* Featured Cities */}
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {hubCities.map((city) => (
               <Link
@@ -64,13 +60,12 @@ export default function FromPage() {
             ))}
           </div>
 
-          {/* Call to Action */}
           <div className="mt-16 text-center">
             <p className="text-gray-600 mb-4">
-              Don't see your city? We're adding more locations every week.
+              Your city is not listed yet. A departure city is added when there are trips to write from it.
             </p>
-            <Link href="/newsletter" className="btn btn-outline">
-              Get Notified When We Add More
+            <Link href="/contact" className="btn btn-outline">
+              Request a city
             </Link>
           </div>
         </div>

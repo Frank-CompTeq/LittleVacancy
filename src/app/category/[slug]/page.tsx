@@ -3,7 +3,7 @@ import { Metadata } from 'next';
 import { PageHeader } from '@/components/shared';
 import { ArticleGrid } from '@/components/articles';
 import { getAllCategories, getCategoryBySlug, getArticlesByCategory } from '@/lib/content';
-import { siteConfig } from '@/lib/config';
+import { buildPageMetadata, notFoundMetadata } from '@/lib/seo';
 
 // Generate static params for all categories
 export async function generateStaticParams() {
@@ -23,21 +23,16 @@ export async function generateMetadata({
   const category = getCategoryBySlug(slug);
 
   if (!category) {
-    return { title: 'Category Not Found' };
+    return notFoundMetadata;
   }
 
-  const title = `${category.name} | ${siteConfig.name}`;
-  const description = category.description || `Discover the best ${category.name.toLowerCase()} across North America.`;
+  const description = category.description || `Short ${category.name.toLowerCase()} across North America.`;
 
-  return {
-    title,
+  return buildPageMetadata({
+    title: category.name,
     description,
-    openGraph: {
-      title,
-      description,
-      type: 'website',
-    },
-  };
+    path: `/category/${category.slug}`,
+  });
 }
 
 export default async function CategoryPage({

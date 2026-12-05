@@ -1,7 +1,7 @@
 import { Article, Destination, FAQ } from '@/types';
-import { siteConfig } from '@/lib/config';
+import { getSiteUrl, siteConfig } from '@/lib/config';
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || siteConfig.url;
+const baseUrl = getSiteUrl();
 
 // Organization Schema
 export function OrganizationJsonLd() {
@@ -12,10 +12,13 @@ export function OrganizationJsonLd() {
     url: baseUrl,
     logo: `${baseUrl}/logo.png`,
     description: siteConfig.description,
-    sameAs: Object.values(siteConfig.links).filter(Boolean),
+    ...(Object.values(siteConfig.links).some(Boolean)
+      ? { sameAs: Object.values(siteConfig.links).filter(Boolean) }
+      : {}),
     contactPoint: {
       '@type': 'ContactPoint',
-      contactType: 'customer service',
+      contactType: 'customer support',
+      email: siteConfig.email,
       url: `${baseUrl}/contact`,
     },
   };
@@ -60,18 +63,26 @@ interface ArticleJsonLdProps {
 }
 
 export function ArticleJsonLd({ article }: ArticleJsonLdProps) {
+  const authorIsTeam = article.author.slug === 'littlevacancy-team';
   const schema = {
     '@context': 'https://schema.org',
-    '@type': 'Article',
+    '@type': 'BlogPosting',
     headline: article.title,
     description: article.excerpt,
     image: article.featuredImage,
     datePublished: article.publishedAt,
     dateModified: article.updatedAt || article.publishedAt,
-    author: {
-      '@type': 'Person',
-      name: article.author.name,
-    },
+    url: `${baseUrl}/${article.slug}`,
+    author: authorIsTeam
+      ? {
+          '@type': 'Organization',
+          name: article.author.name,
+          url: baseUrl,
+        }
+      : {
+          '@type': 'Person',
+          name: article.author.name,
+        },
     publisher: {
       '@type': 'Organization',
       name: siteConfig.name,

@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import {
   Hero,
   FeaturedDestinations,
@@ -7,6 +8,12 @@ import {
 } from '@/components/home';
 import { getAllArticles, getAllDestinations, getAllHubCities } from '@/lib/content';
 
+export const metadata: Metadata = {
+  alternates: {
+    canonical: '/',
+  },
+};
+
 export default function Home() {
   const articles = getAllArticles();
   const destinations = getAllDestinations();
@@ -15,7 +22,7 @@ export default function Home() {
   return (
     <>
       {/* Hero Section with Search */}
-      <Hero hubCities={hubCities} />
+      <Hero hubCities={hubCities} destinationCount={destinations.length} />
 
       {/* Featured Destinations */}
       <FeaturedDestinations destinations={destinations} />
