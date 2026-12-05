@@ -1,15 +1,30 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import { Button } from '@/components/ui';
 import type { HubCity } from '@/types';
 
 interface HeroProps {
   hubCities?: HubCity[];
+  destinationCount?: number;
 }
 
-export function Hero({ hubCities = [] }: HeroProps) {
+export function Hero({ hubCities = [], destinationCount = 0 }: HeroProps) {
   const [selectedCity, setSelectedCity] = useState('');
+  const [audience, setAudience] = useState<'family' | 'couples' | ''>('');
+
+  const findHref = selectedCity && audience
+    ? `/from/${selectedCity}?audience=${audience}`
+    : selectedCity
+      ? `/from/${selectedCity}`
+      : audience
+        ? `/for/${audience}`
+        : '/destinations';
+
+  function toggleAudience(value: 'family' | 'couples') {
+    setAudience((current) => (current === value ? '' : value));
+  }
 
   return (
     <section className="relative min-h-[80vh] flex items-center bg-secondary-light overflow-hidden">
@@ -66,23 +81,39 @@ export function Hero({ hubCities = [] }: HeroProps) {
                 </select>
               </div>
 
-              {/* Audience Filter */}
               <div className="flex gap-2">
-                <button className="px-4 py-3 rounded-lg border border-gray-300 hover:border-accent hover:bg-accent/5 transition-all flex items-center gap-2 text-gray-700 hover:text-accent">
+                <button
+                  type="button"
+                  aria-pressed={audience === 'family'}
+                  onClick={() => toggleAudience('family')}
+                  className={`px-4 py-3 rounded-lg border transition-all flex items-center gap-2 ${
+                    audience === 'family'
+                      ? 'border-accent bg-accent/10 text-accent'
+                      : 'border-gray-300 text-gray-700 hover:border-accent hover:bg-accent/5 hover:text-accent'
+                  }`}
+                >
                   <span>👨‍👩‍👧‍👦</span>
                   <span className="hidden sm:inline">Families</span>
                 </button>
-                <button className="px-4 py-3 rounded-lg border border-gray-300 hover:border-accent hover:bg-accent/5 transition-all flex items-center gap-2 text-gray-700 hover:text-accent">
+                <button
+                  type="button"
+                  aria-pressed={audience === 'couples'}
+                  onClick={() => toggleAudience('couples')}
+                  className={`px-4 py-3 rounded-lg border transition-all flex items-center gap-2 ${
+                    audience === 'couples'
+                      ? 'border-accent bg-accent/10 text-accent'
+                      : 'border-gray-300 text-gray-700 hover:border-accent hover:bg-accent/5 hover:text-accent'
+                  }`}
+                >
                   <span>💑</span>
                   <span className="hidden sm:inline">Couples</span>
                 </button>
               </div>
 
-              {/* Search Button */}
               <Button
                 variant="accent"
                 size="lg"
-                href={selectedCity ? `/from/${selectedCity}` : '/destinations'}
+                href={findHref}
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -98,7 +129,9 @@ export function Hero({ hubCities = [] }: HeroProps) {
               <svg className="w-5 h-5 text-accent" fill="currentColor" viewBox="0 0 20 20">
                 <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
               </svg>
-              <span>100+ Destinations</span>
+              <span>
+                {destinationCount} {destinationCount === 1 ? 'Destination' : 'Destinations'}
+              </span>
             </div>
             <div className="flex items-center gap-2">
               <svg className="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -121,10 +154,12 @@ export function Hero({ hubCities = [] }: HeroProps) {
         <div className="relative w-full h-full">
           <div className="absolute inset-0 bg-gradient-to-r from-secondary-light via-transparent to-transparent z-10" />
           <div className="absolute inset-4 rounded-3xl overflow-hidden shadow-2xl">
-            <img
+            <Image
               src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=800"
-              alt="Travel destination"
-              className="w-full h-full object-cover"
+              alt="Lake and mountains on a short trip"
+              fill
+              className="object-cover"
+              sizes="33vw"
             />
           </div>
         </div>

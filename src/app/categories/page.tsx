@@ -1,24 +1,23 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { PageHeader } from '@/components/shared';
-import { categories } from '@/lib/config';
-import { siteConfig } from '@/lib/config';
+import { getAllCategories } from '@/lib/content';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Browse by Category',
-  description: 'Explore weekend getaways and short trips by category. Find family escapes, couples retreats, long weekends, and more.',
-  openGraph: {
-    title: `Browse by Category | ${siteConfig.name}`,
-    description: 'Explore weekend getaways and short trips by category.',
-  },
-};
+  description: 'Weekend getaways, long weekends, family escapes, couples retreats, and road trips.',
+  path: '/categories',
+});
 
 export default function CategoriesPage() {
+  const categories = getAllCategories();
+
   return (
     <>
       <PageHeader
         title="Browse by Category"
-        description="Find the perfect getaway based on what you're looking for. From quick weekend escapes to romantic couples retreats."
+        description="Find a getaway by the kind of trip you want, from a two-day reset to a longer weekend."
         badge="Explore"
       />
 
@@ -27,12 +26,12 @@ export default function CategoriesPage() {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {categories.map((category) => (
               <Link
-                key={category.id}
+                key={category.slug}
                 href={`/category/${category.slug}`}
                 className="group"
               >
                 <article className="bg-white rounded-xl p-8 shadow-card hover:shadow-card-hover transition-all hover:-translate-y-1 h-full">
-                  <span className="text-5xl block mb-4">{category.icon}</span>
+                  <span className="text-5xl block mb-4">{category.icon || '📍'}</span>
                   <h2 className="font-display text-2xl font-bold text-primary group-hover:text-accent transition-colors mb-3">
                     {category.name}
                   </h2>

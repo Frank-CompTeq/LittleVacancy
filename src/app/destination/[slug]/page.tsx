@@ -1,9 +1,10 @@
 import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
+import Link from 'next/link';
 import { PageHeader } from '@/components/shared';
 import { ArticleGrid } from '@/components/articles';
 import { getAllDestinations, getDestinationBySlug, getArticlesByDestination } from '@/lib/content';
-import { siteConfig } from '@/lib/config';
+import { buildPageMetadata, notFoundMetadata } from '@/lib/seo';
 
 // Generate static params for all destinations
 export async function generateStaticParams() {
@@ -23,29 +24,18 @@ export async function generateMetadata({
   const destination = getDestinationBySlug(slug);
 
   if (!destination) {
-    return { title: 'Destination Not Found' };
+    return notFoundMetadata;
   }
 
-  const title = `${destination.name} Weekend Getaways | ${siteConfig.name}`;
-  const description = `Plan your perfect weekend trip to ${destination.name}. ${destination.description}`;
+  const description = `Weekend trips to ${destination.name}. ${destination.description}`;
 
-  return {
-    title,
+  return buildPageMetadata({
+    title: `${destination.name} weekend getaways`,
     description,
-    openGraph: {
-      title,
-      description,
-      type: 'website',
-      images: destination.featuredImage ? [
-        {
-          url: destination.featuredImage,
-          width: 1200,
-          height: 630,
-          alt: destination.name,
-        },
-      ] : undefined,
-    },
-  };
+    path: `/destination/${destination.slug}`,
+    image: destination.featuredImage,
+    imageAlt: destination.name,
+  });
 }
 
 export default async function DestinationPage({
@@ -102,12 +92,12 @@ export default async function DestinationPage({
               <ArticleGrid articles={destinationArticles} columns={3} />
             ) : (
               <div className="text-center py-12 bg-secondary-light rounded-xl">
-                <p className="text-gray-500 text-lg mb-4">
+                <p className="text-gray-600 text-lg mb-4">
                   No guides for {destination.name} yet.
                 </p>
-                <p className="text-gray-400">
-                  We're working on adding content. Check back soon!
-                </p>
+                <Link href="/articles" className="text-accent font-semibold">
+                  Browse published guides
+                </Link>
               </div>
             )}
           </div>
@@ -115,14 +105,14 @@ export default async function DestinationPage({
           {/* Newsletter CTA */}
           <div className="bg-primary rounded-2xl p-8 md:p-12 text-center">
             <h3 className="font-display text-2xl md:text-3xl font-bold text-white mb-4">
-              Planning a Trip to {destination.name}?
+              Going to {destination.name}?
             </h3>
             <p className="text-gray-300 mb-6 max-w-2xl mx-auto">
-              Get our free {destination.name} packing list and insider tips delivered to your inbox.
+              Hours and prices change. If a detail in a guide is out of date, tell us and we will correct it.
             </p>
-            <a href="/newsletter" className="btn btn-accent">
-              Get Free Guide
-            </a>
+            <Link href="/contact" className="btn btn-accent">
+              Send a correction
+            </Link>
           </div>
         </div>
       </section>

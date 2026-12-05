@@ -3,17 +3,14 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { PageHeader } from '@/components/shared';
 import { getAllDestinations, getArticlesByDestination } from '@/lib/content';
-import { siteConfig } from '@/lib/config';
+import { buildPageMetadata } from '@/lib/seo';
 import type { Destination } from '@/types';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'All Destinations',
-  description: 'Explore weekend getaway destinations across North America. From coastal towns to mountain retreats, find your perfect escape.',
-  openGraph: {
-    title: `All Destinations | ${siteConfig.name}`,
-    description: 'Explore weekend getaway destinations across North America.',
-  },
-};
+  description: 'Weekend getaway destinations across North America that have a page on LittleVacancy.',
+  path: '/destinations',
+});
 
 // Group destinations by region
 function groupByRegion(destinations: Destination[]) {
@@ -36,7 +33,7 @@ export default function DestinationsPage() {
     <>
       <PageHeader
         title="All Destinations"
-        description="Discover amazing weekend getaway spots across North America. Browse by region or search for your next adventure."
+        description="Places with a guide page on LittleVacancy. Browse by region, or search when you already have a name in mind."
         badge="Explore"
       />
 

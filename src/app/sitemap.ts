@@ -1,82 +1,80 @@
 import { MetadataRoute } from 'next';
-import { getAllArticles, getAllCategories, getAllDestinations, getAllHubCities } from '@/lib/content';
+import { getAllArticles, getAllCategories, getAllDestinations, getAllHubCities, getAllRegions, AUDIENCES } from '@/lib/content';
+import { getSiteUrl } from '@/lib/config';
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://littlevacancy.com';
+const baseUrl = getSiteUrl();
+
+function pageUrl(path: string): string {
+  return path === '/' ? baseUrl : `${baseUrl}${path}`;
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const articles = getAllArticles();
   const categories = getAllCategories();
   const destinations = getAllDestinations();
   const hubCities = getAllHubCities();
+  const regions = getAllRegions();
 
-  // Static pages
-  const staticPages: MetadataRoute.Sitemap = [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: 'daily',
-      priority: 1,
-    },
-    {
-      url: `${baseUrl}/destinations`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/categories`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/from`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/about`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.5,
-    },
-    {
-      url: `${baseUrl}/newsletter`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
-  ];
+  const staticEntries = [
+    { path: '/', changeFrequency: 'daily', priority: 1 },
+    { path: '/destinations', changeFrequency: 'weekly', priority: 0.9 },
+    { path: '/articles', changeFrequency: 'weekly', priority: 0.9 },
+    { path: '/categories', changeFrequency: 'weekly', priority: 0.8 },
+    { path: '/from', changeFrequency: 'weekly', priority: 0.8 },
+    { path: '/search', changeFrequency: 'weekly', priority: 0.5 },
+    { path: '/about', changeFrequency: 'monthly', priority: 0.5 },
+    { path: '/contact', changeFrequency: 'yearly', priority: 0.4 },
+    { path: '/newsletter', changeFrequency: 'monthly', priority: 0.4 },
+    { path: '/privacy', changeFrequency: 'yearly', priority: 0.3 },
+    { path: '/terms', changeFrequency: 'yearly', priority: 0.3 },
+    ...AUDIENCES.map((audience) => ({
+      path: `/for/${audience.slug}`,
+      changeFrequency: 'weekly' as const,
+      priority: 0.7,
+    })),
+  ] as const;
 
-  // Article pages
+  const newestArticle = articles.find((article) => article.updatedAt || article.publishedAt);
+  const siteUpdated = new Date(newestArticle?.updatedAt || newestArticle?.publishedAt || '2026-01-01T00:00:00Z');
+
+  const staticPages: MetadataRoute.Sitemap = staticEntries.map((page) => ({
+    url: pageUrl(page.path),
+    lastModified: siteUpdated,
+    changeFrequency: page.changeFrequency,
+    priority: page.priority,
+  }));
+
   const articlePages: MetadataRoute.Sitemap = articles.map((article) => ({
-    url: `${baseUrl}/${article.slug}`,
+    url: pageUrl(`/${article.slug}`),
     lastModified: new Date(article.updatedAt || article.publishedAt),
     changeFrequency: 'monthly' as const,
     priority: 0.8,
   }));
 
-  // Category pages
   const categoryPages: MetadataRoute.Sitemap = categories.map((category) => ({
-    url: `${baseUrl}/category/${category.slug}`,
-    lastModified: new Date(),
+    url: pageUrl(`/category/${category.slug}`),
+    lastModified: siteUpdated,
     changeFrequency: 'weekly' as const,
     priority: 0.7,
   }));
 
-  // Destination pages
   const destinationPages: MetadataRoute.Sitemap = destinations.map((destination) => ({
-    url: `${baseUrl}/destination/${destination.slug}`,
-    lastModified: new Date(),
+    url: pageUrl(`/destination/${destination.slug}`),
+    lastModified: siteUpdated,
     changeFrequency: 'weekly' as const,
     priority: 0.7,
   }));
 
-  // Hub city pages (from)
   const hubCityPages: MetadataRoute.Sitemap = hubCities.map((city) => ({
-    url: `${baseUrl}/from/${city.slug}`,
-    lastModified: new Date(),
+    url: pageUrl(`/from/${city.slug}`),
+    lastModified: siteUpdated,
+    changeFrequency: 'weekly' as const,
+    priority: 0.7,
+  }));
+
+  const regionPages: MetadataRoute.Sitemap = regions.map((region) => ({
+    url: pageUrl(`/region/${region.slug}`),
+    lastModified: siteUpdated,
     changeFrequency: 'weekly' as const,
     priority: 0.7,
   }));
@@ -87,5 +85,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...categoryPages,
     ...destinationPages,
     ...hubCityPages,
+    ...regionPages,
   ];
 }

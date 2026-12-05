@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Header, Footer } from "@/components/layout";
 import { OrganizationJsonLd, WebsiteJsonLd } from "@/components/seo";
-import { siteConfig } from "@/lib/config";
+import { getMainNavigation } from "@/lib/content";
+import { getSiteUrl, siteConfig } from "@/lib/config";
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || siteConfig.url;
+const baseUrl = getSiteUrl();
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
@@ -37,25 +38,24 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: baseUrl,
-    title: siteConfig.name,
+    url: "/",
+    title: `${siteConfig.name} | ${siteConfig.tagline}`,
     description: siteConfig.description,
     siteName: siteConfig.name,
     images: [
       {
-        url: `${baseUrl}/og-image.jpg`,
+        url: siteConfig.ogImage,
         width: 1200,
         height: 630,
-        alt: siteConfig.name,
+        alt: `${siteConfig.name}: ${siteConfig.tagline}`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: siteConfig.name,
+    title: `${siteConfig.name} | ${siteConfig.tagline}`,
     description: siteConfig.description,
-    images: [`${baseUrl}/og-image.jpg`],
-    creator: "@littlevacancy",
+    images: [siteConfig.ogImage],
   },
   robots: {
     index: true,
@@ -68,9 +68,6 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  alternates: {
-    canonical: baseUrl,
-  },
   verification: {
     google: process.env.GOOGLE_SITE_VERIFICATION,
     // Add other verifications as needed
@@ -79,6 +76,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+  const navigation = getMainNavigation();
 
   return (
     <html lang="en" className="h-full antialiased">
@@ -121,7 +119,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="manifest" href="/manifest.json" />
       </head>
       <body className="min-h-full flex flex-col">
-        <Header />
+        <Header navigation={navigation} />
         <main className="flex-1">{children}</main>
         <Footer />
       </body>

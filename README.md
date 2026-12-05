@@ -51,6 +51,8 @@ littlevacancy/
 └── public/                # Static assets
 ```
 
+See [CONTRIBUTING-CONTENT.md](CONTRIBUTING-CONTENT.md) for the article recipe and the checks the production build runs.
+
 ## Adding Content
 
 ### Create a New Article
@@ -65,7 +67,7 @@ featuredImage: "https://images.unsplash.com/..."
 featuredImageAlt: "Image description"
 categorySlug: "weekend-getaways"
 destinationSlug: "savannah-ga"
-authorSlug: "sarah-chen"
+authorSlug: "littlevacancy-team"
 audience: "couples"  # or "family" or "both"
 duration: "2-3 days"
 publishedAt: "2024-03-15"

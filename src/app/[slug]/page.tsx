@@ -1,9 +1,11 @@
 import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
+import Link from 'next/link';
 import { ArticleHeader, ShareButtons } from '@/components/articles';
 import { ArticleJsonLd, TravelGuideJsonLd, FAQJsonLd, BreadcrumbJsonLd } from '@/components/seo';
 import { getAllArticles, getArticleBySlug } from '@/lib/content';
-import { siteConfig } from '@/lib/config';
+import { getSiteUrl } from '@/lib/config';
+import { buildPageMetadata, notFoundMetadata } from '@/lib/seo';
 import { MDXContent } from '@/components/mdx';
 
 // Generate static params for all articles
@@ -24,37 +26,20 @@ export async function generateMetadata({
   const article = getArticleBySlug(slug);
 
   if (!article) {
-    return {
-      title: 'Article Not Found',
-    };
+    return notFoundMetadata;
   }
 
-  return {
+  return buildPageMetadata({
     title: article.metaTitle,
     description: article.metaDescription,
-    openGraph: {
-      title: article.metaTitle,
-      description: article.metaDescription,
-      type: 'article',
-      publishedTime: article.publishedAt,
-      modifiedTime: article.updatedAt,
-      authors: [article.author.name],
-      images: [
-        {
-          url: article.featuredImage,
-          width: 1200,
-          height: 630,
-          alt: article.featuredImageAlt,
-        },
-      ],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: article.metaTitle,
-      description: article.metaDescription,
-      images: [article.featuredImage],
-    },
-  };
+    path: `/${article.slug}`,
+    image: article.featuredImage,
+    imageAlt: article.featuredImageAlt,
+    type: 'article',
+    publishedTime: article.publishedAt,
+    modifiedTime: article.updatedAt || article.publishedAt,
+    authors: [article.author.name],
+  });
 }
 
 export default async function ArticlePage({
@@ -69,7 +54,7 @@ export default async function ArticlePage({
     notFound();
   }
 
-  const articleUrl = `${siteConfig.url}/${article.slug}`;
+  const articleUrl = `${getSiteUrl()}/${article.slug}`;
 
   // Breadcrumb items for JSON-LD
   const breadcrumbs = [
@@ -142,16 +127,16 @@ export default async function ArticlePage({
               <div className="sticky top-24 space-y-8">
                 {/* Newsletter CTA */}
                 <div className="bg-primary rounded-xl p-6 text-white">
-                  <p className="font-display font-semibold mb-2">Get More Tips</p>
+                  <p className="font-display font-semibold mb-2">More short trips</p>
                   <p className="text-sm text-gray-300 mb-4">
-                    Join our newsletter for exclusive getaway ideas.
+                    Guides for families and couples, two to four days.
                   </p>
-                  <a
-                    href="/newsletter"
+                  <Link
+                    href="/articles"
                     className="btn btn-accent w-full text-center"
                   >
-                    Subscribe
-                  </a>
+                    Browse guides
+                  </Link>
                 </div>
 
                 {/* Related Destination */}
