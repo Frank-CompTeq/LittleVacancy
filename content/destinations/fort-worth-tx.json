@@ -1,0 +1,14 @@
+{
+  "id": "fort-worth-tx",
+  "name": "Fort Worth",
+  "region": "Southwest",
+  "country": "USA",
+  "description": "Western heritage, the Stockyards cattle drive, and the Fort Worth Stock Show & Rodeo",
+  "featuredImage": "https://images.unsplash.com/photo-1483223424092-293e6e0b06b9?w=1200",
+  "highlights": [
+    "Stock Show & Rodeo",
+    "Fort Worth Stockyards",
+    "Fort Worth Herd",
+    "Fort Worth Zoo"
+  ]
+}
