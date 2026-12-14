@@ -1,0 +1,14 @@
+{
+  "id": "chattanooga-tn",
+  "name": "Chattanooga",
+  "region": "Southeast",
+  "country": "USA",
+  "description": "Riverfront aquarium, Lookout Mountain caves and railways, and holiday lights at Rock City",
+  "featuredImage": "https://images.unsplash.com/photo-1730336269825-4966cf98b458?w=1200",
+  "highlights": [
+    "Lookout Mountain",
+    "Rock City",
+    "Ruby Falls",
+    "Tennessee Aquarium"
+  ]
+}
