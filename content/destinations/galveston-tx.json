@@ -1,0 +1,14 @@
+{
+  "id": "galveston-tx",
+  "name": "Galveston",
+  "region": "Southwest",
+  "country": "USA",
+  "description": "Gulf Coast island with beaches, the historic Pleasure Pier, and Moody Gardens",
+  "featuredImage": "https://images.unsplash.com/photo-1450797836878-eabc0485daab?w=1200",
+  "highlights": [
+    "Moody Gardens",
+    "Pleasure Pier",
+    "Seawall and Beaches",
+    "The Strand"
+  ]
+}
