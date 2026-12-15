@@ -23,31 +23,18 @@ export default function CategoriesPage() {
 
       <section className="section">
         <div className="container mx-auto px-4 md:px-8">
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <ul className="border-t border-secondary-dark/50">
             {categories.map((category) => (
-              <Link
-                key={category.slug}
-                href={`/category/${category.slug}`}
-                className="group"
-              >
-                <article className="bg-white rounded-xl p-8 shadow-card hover:shadow-card-hover transition-all hover:-translate-y-1 h-full">
-                  <span className="text-5xl block mb-4">{category.icon || '📍'}</span>
-                  <h2 className="font-display text-2xl font-bold text-primary group-hover:text-accent transition-colors mb-3">
+              <li key={category.slug} className="border-b border-secondary-dark/50">
+                <Link href={`/category/${category.slug}`} className="group flex flex-col gap-1 py-5 md:flex-row md:items-baseline md:justify-between">
+                  <h2 className="font-display text-3xl font-medium text-primary group-hover:text-accent">
                     {category.name}
                   </h2>
-                  <p className="text-gray-600 mb-4">
-                    {category.description}
-                  </p>
-                  <span className="text-accent font-semibold text-sm inline-flex items-center gap-2 group-hover:gap-3 transition-all">
-                    Browse guides
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                    </svg>
-                  </span>
-                </article>
-              </Link>
+                  <p className="max-w-md text-gray-700 md:text-right">{category.description}</p>
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
     </>

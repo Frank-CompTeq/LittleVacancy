@@ -18,11 +18,18 @@ export default function Home() {
   const articles = getAllArticles();
   const destinations = getAllDestinations();
   const hubCities = getAllHubCities();
+  const heroPlace = destinations.find((destination) => destination.slug === 'savannah-ga')
+    || destinations.find((destination) => destination.featuredImage);
 
   return (
     <>
       {/* Hero Section with Search */}
-      <Hero hubCities={hubCities} destinationCount={destinations.length} />
+      <Hero
+        hubCities={hubCities}
+        destinationCount={destinations.length}
+        image={heroPlace?.featuredImage}
+        imageAlt={heroPlace?.name || 'A LittleVacancy destination'}
+      />
 
       {/* Featured Destinations */}
       <FeaturedDestinations destinations={destinations} />
@@ -30,8 +37,7 @@ export default function Home() {
       {/* Latest Articles - Featured Layout */}
       <LatestArticles
         articles={articles.slice(0, 3)}
-        title="Latest Guides"
-        subtitle="Fresh Inspiration"
+        title="Latest guides"
         variant="featured"
       />
 

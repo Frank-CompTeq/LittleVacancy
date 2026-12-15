@@ -12,8 +12,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   ({ variant = 'primary', size = 'md', href, children, className = '', ...props }, ref) => {
     const baseStyles = `
       inline-flex items-center justify-center gap-2
-      font-semibold rounded-lg transition-all duration-200
-      focus:outline-none focus:ring-2 focus:ring-offset-2
+      font-semibold rounded-sm transition-colors duration-150
+      focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary
       disabled:opacity-50 disabled:cursor-not-allowed
     `;
 

@@ -77,12 +77,18 @@ export default async function ArticlePage({
         <ArticleHeader article={article} />
 
         {/* Article Content */}
-        <div className="container mx-auto px-4 md:px-8 py-12">
-          <div className="grid lg:grid-cols-[1fr_280px] gap-12 max-w-5xl mx-auto">
-            {/* Main Content */}
+        <div className="container mx-auto px-4 md:px-8 py-12 md:py-16">
+          <div className="grid lg:grid-cols-[minmax(0,16rem)_minmax(0,65ch)] gap-10 lg:gap-16 max-w-5xl">
+            <aside className="lg:pt-2">
+              <p className="font-display text-lg italic text-primary">{article.excerpt}</p>
+              <p className="mt-6">
+                <Link href={`/destination/${article.destination.slug}`} className="text-accent">
+                  More from {article.destination.name}
+                </Link>
+              </p>
+            </aside>
             <div>
-              {/* Share Buttons */}
-              <div className="mb-8 pb-8 border-b border-gray-200">
+              <div className="mb-8 pb-6 border-b border-secondary-dark/40">
                 <ShareButtons title={article.title} url={articleUrl} />
               </div>
 
@@ -109,50 +115,13 @@ export default async function ArticlePage({
               )}
 
               {/* Author Box */}
-              <div className="mt-12 p-6 bg-secondary-light rounded-xl">
-                <div className="flex items-start gap-4">
-                  <div className="w-16 h-16 rounded-full bg-secondary flex items-center justify-center text-primary font-display font-bold text-xl">
-                    {article.author.name.charAt(0)}
-                  </div>
-                  <div>
-                    <p className="font-display font-semibold text-primary">{article.author.name}</p>
-                    <p className="text-gray-600 text-sm mt-1">{article.author.bio}</p>
-                  </div>
-                </div>
+              <div className="mt-14 border-t border-secondary-dark/40 pt-6">
+                <p className="font-display text-xl text-primary">{article.author.name}</p>
+                {article.author.bio && (
+                  <p className="mt-2 text-gray-700">{article.author.bio}</p>
+                )}
               </div>
             </div>
-
-            {/* Sidebar */}
-            <aside className="hidden lg:block">
-              <div className="sticky top-24 space-y-8">
-                {/* Newsletter CTA */}
-                <div className="bg-primary rounded-xl p-6 text-white">
-                  <p className="font-display font-semibold mb-2">More short trips</p>
-                  <p className="text-sm text-gray-300 mb-4">
-                    Guides for families and couples, two to four days.
-                  </p>
-                  <Link
-                    href="/articles"
-                    className="btn btn-accent w-full text-center"
-                  >
-                    Browse guides
-                  </Link>
-                </div>
-
-                {/* Related Destination */}
-                <div className="bg-secondary-light rounded-xl p-6">
-                  <p className="font-display font-semibold text-primary mb-4">
-                    Explore {article.destination.name}
-                  </p>
-                  <a
-                    href={`/destination/${article.destination.slug}`}
-                    className="text-accent hover:underline text-sm"
-                  >
-                    View all {article.destination.name} guides →
-                  </a>
-                </div>
-              </div>
-            </aside>
           </div>
         </div>
       </article>

@@ -22,8 +22,8 @@ export async function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
           <div className="lg:col-span-1">
             <Link href="/" className="inline-block mb-4">
-              <span className="font-display text-2xl font-bold text-white">
-                Little<span className="text-accent">Vacancy</span>
+              <span className="font-display text-2xl font-medium text-secondary-light">
+                Little<span className="text-accent-light">Vacancy</span>
               </span>
             </Link>
             <p className="text-gray-300 mb-6">

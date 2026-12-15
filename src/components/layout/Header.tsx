@@ -13,15 +13,15 @@ export function Header({ navigation }: HeaderProps) {
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
 
   return (
-    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-100">
+    <header className="sticky top-0 z-50 bg-primary text-secondary-light">
       <nav className="container mx-auto px-4 md:px-8">
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2">
             <div className="relative w-40 h-10 md:w-48 md:h-12">
               {/* Placeholder for logo - will use actual logo */}
-              <span className="font-display text-2xl font-bold text-primary">
-                Little<span className="text-accent">Vacancy</span>
+              <span className="font-display text-2xl font-medium text-secondary-light">
+                Little<span className="text-accent-light">Vacancy</span>
               </span>
             </div>
           </Link>
@@ -37,7 +37,7 @@ export function Header({ navigation }: HeaderProps) {
               >
                 <Link
                   href={item.href}
-                  className="text-gray-800 hover:text-primary font-medium transition-colors py-2"
+                  className="text-secondary-light hover:text-accent-light font-medium transition-colors py-2"
                 >
                   {item.label}
                   {item.children && (
@@ -59,13 +59,13 @@ export function Header({ navigation }: HeaderProps) {
 
                 {/* Dropdown Menu */}
                 {item.children && activeDropdown === item.label && (
-                  <div className="absolute top-full left-0 pt-2 animate-fade-in-up">
-                    <div className="bg-white rounded-lg shadow-lg border border-gray-100 py-2 min-w-[200px]">
+                  <div className="absolute top-full left-0 pt-2">
+                    <div className="bg-background border border-secondary-dark/50 py-2 min-w-[200px]">
                       {item.children.map((child) => (
                         <Link
                           key={child.label}
                           href={child.href}
-                          className="block px-4 py-2 text-gray-800 hover:bg-secondary-light hover:text-primary transition-colors"
+                          className="block px-4 py-2 text-primary hover:text-accent"
                         >
                           {child.label}
                         </Link>
@@ -80,7 +80,7 @@ export function Header({ navigation }: HeaderProps) {
           <div className="hidden lg:flex items-center gap-4">
             <Link
               href="/search"
-              className="p-2 text-gray-600 hover:text-primary transition-colors"
+              className="p-2 text-secondary-light hover:text-accent-light transition-colors"
               aria-label="Search guides"
             >
               <svg
@@ -97,14 +97,11 @@ export function Header({ navigation }: HeaderProps) {
                 />
               </svg>
             </Link>
-            <Link href="/articles" className="btn btn-accent">
-              Guides
-            </Link>
           </div>
 
           {/* Mobile Menu Button */}
           <button
-            className="lg:hidden p-2 text-gray-600"
+            className="lg:hidden p-2 text-secondary-light"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle menu"
           >
@@ -142,12 +139,12 @@ export function Header({ navigation }: HeaderProps) {
 
         {/* Mobile Menu */}
         {mobileMenuOpen && (
-          <div className="lg:hidden py-4 border-t border-gray-100 animate-fade-in-up">
+          <div className="lg:hidden py-4 border-t border-secondary-light/20">
             {navigation.map((item) => (
               <div key={item.label} className="py-2">
                 <Link
                   href={item.href}
-                  className="block py-2 text-gray-800 font-medium hover:text-primary"
+                  className="block py-2 text-secondary-light font-medium hover:text-accent-light"
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   {item.label}
@@ -158,7 +155,7 @@ export function Header({ navigation }: HeaderProps) {
                       <Link
                         key={child.label}
                         href={child.href}
-                        className="block py-1 text-gray-700 hover:text-primary"
+                        className="block py-1 text-secondary-light/80 hover:text-accent-light"
                         onClick={() => setMobileMenuOpen(false)}
                       >
                         {child.label}
@@ -168,20 +165,13 @@ export function Header({ navigation }: HeaderProps) {
                 )}
               </div>
             ))}
-            <div className="pt-4 mt-4 border-t border-gray-100">
+            <div className="pt-4 mt-4 border-t border-secondary-light/20">
               <Link
                 href="/search"
-                className="block py-2 text-gray-800 font-medium hover:text-primary"
+                className="block py-2 text-secondary-light font-medium hover:text-accent-light"
                 onClick={() => setMobileMenuOpen(false)}
               >
                 Search
-              </Link>
-              <Link
-                href="/articles"
-                className="btn btn-accent w-full mt-4"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Guides
               </Link>
             </div>
           </div>

@@ -45,7 +45,7 @@ export default function DestinationsPage() {
               <a
                 key={region}
                 href={`#${region.toLowerCase().replace(/\s+/g, '-')}`}
-                className="px-4 py-2 bg-secondary rounded-full text-primary font-medium hover:bg-accent hover:text-white transition-colors"
+                className="px-1 py-2 text-primary font-medium border-b border-transparent hover:border-accent hover:text-accent"
               >
                 {region}
               </a>
