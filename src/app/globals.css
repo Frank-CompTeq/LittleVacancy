@@ -1,5 +1,5 @@
 /* Google Fonts - must be first */
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap');
 
 @import "tailwindcss";
 
@@ -23,10 +23,10 @@
   --color-secondary-light: #F5F0EB;
   --color-secondary-dark: #D4C4B5;
 
-  /* Accent - Sunset Coral */
-  --color-accent: #E07B54;
-  --color-accent-light: #F0A080;
-  --color-accent-dark: #C55D3A;
+  /* Accent - ink coral for type on paper. The brighter coral is accent-light, for type and fills on forest. */
+  --color-accent: #A85C3F;
+  --color-accent-light: #E07B54;
+  --color-accent-dark: #7B442E;
 
   /* Neutrals */
   --color-white: #FFFFFF;
@@ -49,12 +49,13 @@
   --color-info: #3B82F6;
 
   /* Background & Foreground */
-  --background: var(--color-white);
-  --foreground: var(--color-gray-900);
+  --background: #F4EDE3;
+  --foreground: var(--color-primary);
 
   /* Typography */
-  --font-display: 'Fraunces', serif;
-  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --font-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --font-body: 'Source Serif 4', Georgia, serif;
+  --font-index: 'DM Mono', ui-monospace, monospace;
 
   /* Fluid Typography Scale */
   --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
@@ -127,11 +128,12 @@
   --color-secondary: #E8DDD4;
   --color-secondary-light: #F5F0EB;
   --color-secondary-dark: #D4C4B5;
-  --color-accent: #E07B54;
-  --color-accent-light: #F0A080;
-  --color-accent-dark: #C55D3A;
-  --color-background: #FFFFFF;
-  --color-foreground: #171717;
+  --color-accent: #A85C3F;
+  --color-accent-light: #E07B54;
+  --color-accent-dark: #7B442E;
+  --color-background: #F4EDE3;
+  --color-foreground: #1B3D2F;
+  --font-index: 'DM Mono', ui-monospace, monospace;
 
   /* Gray scale - explicit for Tailwind v4 */
   --color-gray-50: #FAFAFA;
@@ -146,8 +148,8 @@
   --color-gray-900: #171717;
 
   /* Fonts (Tailwind v4 namespace: font-display / font-body utilities) */
-  --font-display: 'Fraunces', serif;
-  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Source Serif 4', Georgia, serif;
 }
 
 /* ============================================
@@ -158,9 +160,11 @@
 @layer base {
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
+  overflow-x: clip;
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-body);
@@ -251,7 +255,7 @@ a:hover {
 }
 
 .card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-2px);
   box-shadow: var(--shadow-card-hover);
 }
 
@@ -265,8 +269,8 @@ a:hover {
   font-family: var(--font-body);
   font-weight: 600;
   font-size: var(--text-sm);
-  border-radius: var(--radius-md);
-  transition: all var(--transition-fast);
+  border-radius: 2px;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
   cursor: pointer;
   border: none;
 }
@@ -281,12 +285,13 @@ a:hover {
 }
 
 .btn-accent {
-  background: var(--color-accent);
-  color: var(--color-white);
+  background: var(--color-accent-light);
+  color: var(--color-primary);
 }
 
 .btn-accent:hover {
-  background: var(--color-accent-dark);
+  background: var(--color-accent);
+  color: var(--color-secondary-light);
 }
 
 .btn-outline {
@@ -304,12 +309,13 @@ a:hover {
 .badge {
   display: inline-flex;
   align-items: center;
-  padding: var(--space-1) var(--space-3);
-  font-size: var(--text-xs);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  border-radius: var(--radius-full);
+  padding: 0;
+  font-family: var(--font-index);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  border-radius: 0;
 }
 
 .badge-primary {
@@ -433,6 +439,17 @@ a:hover {
 .prose a:hover {
   color: var(--color-accent-dark);
 }
+
+.prose > p:first-of-type::first-letter {
+  font-family: var(--font-display);
+  float: left;
+  font-size: 4.25rem;
+  line-height: 0.8;
+  padding-right: 0.55rem;
+  padding-top: 0.15rem;
+  color: var(--color-primary);
+  font-weight: 600;
+}
 }
 
 /* ============================================
@@ -450,5 +467,28 @@ a:hover {
 
 ::selection {
   background: var(--color-accent);
-  color: var(--color-white);
+  color: var(--color-secondary-light);
+}
+
+.kicker {
+  font-family: var(--font-index);
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--color-primary);
+}
+
+.plate {
+  display: block;
+}
+
+.plate figcaption {
+  padding-top: 0.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-fade-in-up,
+  .animate-scale-in,
+  .animate-slide-in { animation: none; }
+  .card:hover { transform: none; }
 }

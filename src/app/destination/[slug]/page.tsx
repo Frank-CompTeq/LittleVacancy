@@ -67,15 +67,15 @@ export default async function DestinationPage({
           {/* Quick Facts */}
           <div className="grid md:grid-cols-3 gap-6 mb-12">
             <div className="bg-secondary-light rounded-xl p-6">
-              <p className="text-sm text-gray-500 uppercase tracking-wider mb-1">Region</p>
+              <p className="font-index text-xs text-gray-700 mb-1">Region</p>
               <p className="font-display font-semibold text-primary text-lg">{destination.region}</p>
             </div>
             <div className="bg-secondary-light rounded-xl p-6">
-              <p className="text-sm text-gray-500 uppercase tracking-wider mb-1">Country</p>
+              <p className="font-index text-xs text-gray-700 mb-1">Country</p>
               <p className="font-display font-semibold text-primary text-lg">{destination.country}</p>
             </div>
             <div className="bg-secondary-light rounded-xl p-6">
-              <p className="text-sm text-gray-500 uppercase tracking-wider mb-1">Guides Available</p>
+              <p className="font-index text-xs text-gray-700 mb-1">Guides</p>
               <p className="font-display font-semibold text-primary text-lg">
                 {destinationArticles.length} {destinationArticles.length === 1 ? 'guide' : 'guides'}
               </p>

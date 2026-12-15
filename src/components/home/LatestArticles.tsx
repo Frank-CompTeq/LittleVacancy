@@ -13,20 +13,16 @@ interface LatestArticlesProps {
 export function LatestArticles({
   articles,
   title = 'Latest Guides',
-  subtitle = 'Fresh Inspiration',
   viewAllLink = '/articles',
   variant = 'default',
 }: LatestArticlesProps) {
   return (
-    <section className="section bg-secondary-light">
+    <section className="section">
       <div className="container mx-auto px-4 md:px-8">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-8 md:mb-12">
           <div>
-            <p className="text-accent font-semibold text-sm uppercase tracking-wider mb-2">
-              {subtitle}
-            </p>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-primary">
+            <h2 className="font-display text-4xl md:text-5xl font-medium text-primary">
               {title}
             </h2>
           </div>

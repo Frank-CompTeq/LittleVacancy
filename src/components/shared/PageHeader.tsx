@@ -36,7 +36,7 @@ export function PageHeader({
       <div className={`container mx-auto px-4 md:px-8 py-16 md:py-24 relative ${image ? 'text-white' : ''}`}>
         <div className="max-w-3xl">
           {badge && (
-            <p className={`font-semibold text-sm uppercase tracking-wider mb-3 ${image ? 'text-accent-light' : 'text-accent'}`}>
+            <p className={`font-index text-xs mb-3 ${image ? 'text-accent-light' : 'text-primary'}`}>
               {badge}
             </p>
           )}

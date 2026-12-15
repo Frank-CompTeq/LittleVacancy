@@ -15,8 +15,7 @@ export function Badge({ variant = 'primary', children, className = '' }: BadgePr
     <span
       className={`
         inline-flex items-center px-3 py-1
-        text-xs font-semibold uppercase tracking-wider
-        rounded-full ${variants[variant]} ${className}
+        font-index text-xs ${variants[variant]} ${className}
       `}
     >
       {children}

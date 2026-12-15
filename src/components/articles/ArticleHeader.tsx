@@ -1,6 +1,6 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import { Article } from '@/types';
-import { Badge } from '@/components/ui';
 
 interface ArticleHeaderProps {
   article: Article;
@@ -9,7 +9,6 @@ interface ArticleHeaderProps {
 export function ArticleHeader({ article }: ArticleHeaderProps) {
   const {
     title,
-    excerpt,
     featuredImage,
     featuredImageAlt,
     category,
@@ -18,7 +17,6 @@ export function ArticleHeader({ article }: ArticleHeaderProps) {
     readTime,
     audience,
     publishedAt,
-    author,
   } = article;
 
   const formattedDate = new Date(publishedAt).toLocaleDateString('en-US', {
@@ -27,10 +25,11 @@ export function ArticleHeader({ article }: ArticleHeaderProps) {
     day: 'numeric',
   });
 
+  const audienceLabel = audience === 'family' ? 'Family' : audience === 'couples' ? 'Couples' : 'Family and couples';
+
   return (
-    <header className="relative">
-      {/* Hero Image */}
-      <div className="relative h-[50vh] md:h-[60vh] lg:h-[70vh]">
+    <header className="relative bg-primary text-secondary-light">
+      <div className="relative h-[46vh] min-h-[320px] md:h-[54vh]">
         <Image
           src={featuredImage}
           alt={featuredImageAlt}
@@ -39,76 +38,25 @@ export function ArticleHeader({ article }: ArticleHeaderProps) {
           priority
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
-      </div>
-
-      {/* Content Overlay */}
-      <div className="absolute bottom-0 left-0 right-0">
-        <div className="container mx-auto px-4 md:px-8 pb-8 md:pb-12">
-          <div className="max-w-3xl">
-            {/* Badges */}
-            <div className="flex flex-wrap gap-2 mb-4">
-              <Badge variant="accent">{category.name}</Badge>
-              <Badge variant="secondary">{destination.name}</Badge>
-              {audience === 'family' && <Badge variant="secondary">Family-Friendly</Badge>}
-              {audience === 'couples' && <Badge variant="secondary">Couples</Badge>}
-            </div>
-
-            {/* Title */}
-            <h1 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4">
+        <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/35 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0">
+          <div className="container mx-auto px-4 md:px-8 pb-8 md:pb-12">
+            <h1 className="font-display max-w-4xl text-4xl md:text-5xl lg:text-6xl font-medium leading-[1.02] text-secondary-light">
               {title}
             </h1>
-
-            {/* Excerpt */}
-            <p className="text-gray-200 text-lg md:text-xl mb-6 max-w-2xl">
-              {excerpt}
+            <p className="font-index mt-4 text-xs text-secondary-light/90">
+              <Link href={`/category/${category.slug}`} className="text-secondary-light hover:text-accent-light">{category.name}</Link>
+              {' · '}
+              <Link href={`/destination/${destination.slug}`} className="text-secondary-light hover:text-accent-light">{destination.name}</Link>
+              {' · '}
+              {audienceLabel}
+              {' · '}
+              {duration}
+              {' · '}
+              {formattedDate}
+              {' · '}
+              {readTime} min read
             </p>
-
-            {/* Meta Info */}
-            <div className="flex flex-wrap items-center gap-4 md:gap-6 text-sm text-gray-300">
-              {/* Author */}
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-full bg-secondary overflow-hidden">
-                  {author.avatar ? (
-                    <Image
-                      src={author.avatar}
-                      alt={author.name}
-                      width={32}
-                      height={32}
-                      className="object-cover"
-                    />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center text-primary font-semibold">
-                      {author.name.charAt(0)}
-                    </div>
-                  )}
-                </div>
-                <span>{author.name}</span>
-              </div>
-
-              <span className="hidden md:inline">•</span>
-
-              {/* Date */}
-              <span>{formattedDate}</span>
-
-              <span className="hidden md:inline">•</span>
-
-              {/* Duration */}
-              <span className="flex items-center gap-1">
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                </svg>
-                {duration}
-              </span>
-
-              {/* Read Time */}
-              <span className="flex items-center gap-1">
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-                {readTime} min read
-              </span>
-            </div>
           </div>
         </div>
       </div>

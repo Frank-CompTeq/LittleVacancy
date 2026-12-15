@@ -473,15 +473,18 @@ export function getMainNavigation(): NavigationItem[] {
       ],
     },
     {
-      label: 'Categories',
-      href: '/categories',
-      children: categories.map((category) => ({
-        label: category.name,
-        href: `/category/${category.slug}`,
-      })),
+      label: 'Guides',
+      href: '/articles',
+      children: [
+        ...categories.map((category) => ({
+          label: category.name,
+          href: `/category/${category.slug}`,
+        })),
+        { label: 'All categories', href: '/categories' },
+      ],
     },
     {
-      label: 'From Your City',
+      label: 'Cities',
       href: '/from',
       children: [
         ...hubs.map((city) => ({
