@@ -19,6 +19,8 @@ export interface Article {
   updatedAt?: string;
   author: Author;
   tags: string[];
+  /** Optional editorial hint. Absent on current articles. */
+  season?: 'winter' | 'spring' | 'summer' | 'fall';
   metaTitle: string;
   metaDescription: string;
   faqs?: FAQ[];

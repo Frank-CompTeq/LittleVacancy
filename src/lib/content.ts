@@ -130,6 +130,7 @@ interface ArticleFrontmatter {
   metaTitle?: unknown;
   metaDescription?: unknown;
   tags?: unknown;
+  season?: unknown;
   faqs?: unknown;
   content?: string;
   slug: string;
@@ -170,6 +171,7 @@ function validateArticleFrontmatter(data: ArticleFrontmatter): {
   metaTitle?: string;
   metaDescription?: string;
   tags: string[];
+  season?: 'winter' | 'spring' | 'summer' | 'fall';
   faqs: { question: string; answer: string }[];
 } {
   const {
@@ -219,6 +221,14 @@ function validateArticleFrontmatter(data: ArticleFrontmatter): {
     tags = data.tags.map((tag) => tag.trim());
   }
 
+  let season: 'winter' | 'spring' | 'summer' | 'fall' | undefined;
+  if (typeof data.season === 'string') {
+    const value = data.season.trim().toLowerCase();
+    if (value === 'winter' || value === 'spring' || value === 'summer' || value === 'fall') {
+      season = value;
+    }
+  }
+
   let faqs: { question: string; answer: string }[] = [];
   if (data.faqs !== undefined) {
     if (!Array.isArray(data.faqs)) {
@@ -263,6 +273,7 @@ function validateArticleFrontmatter(data: ArticleFrontmatter): {
     metaTitle,
     metaDescription,
     tags,
+    season,
     faqs,
   };
 }
@@ -401,6 +412,7 @@ export function getAllArticles(): Article[] {
       metaTitle: frontmatter.metaTitle || frontmatter.title,
       metaDescription: frontmatter.metaDescription || frontmatter.excerpt,
       tags: frontmatter.tags,
+      season: frontmatter.season,
       faqs: frontmatter.faqs,
     };
   }).sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
