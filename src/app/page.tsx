@@ -7,6 +7,7 @@ import {
   NewsletterSection,
 } from '@/components/home';
 import { getAllArticles, getAllDestinations, getAllHubCities } from '@/lib/content';
+import { getSeasonalHero } from '@/lib/seasonal-hero';
 
 export const metadata: Metadata = {
   alternates: {
@@ -14,12 +15,11 @@ export const metadata: Metadata = {
   },
 };
 
-export default function Home() {
+export default async function Home() {
   const articles = getAllArticles();
   const destinations = getAllDestinations();
   const hubCities = getAllHubCities();
-  const heroPlace = destinations.find((destination) => destination.slug === 'savannah-ga')
-    || destinations.find((destination) => destination.featuredImage);
+  const hero = await getSeasonalHero();
 
   return (
     <>
@@ -27,8 +27,8 @@ export default function Home() {
       <Hero
         hubCities={hubCities}
         destinationCount={destinations.length}
-        image={heroPlace?.featuredImage}
-        imageAlt={heroPlace?.name || 'A LittleVacancy destination'}
+        image={hero.src}
+        imageAlt={hero.alt}
       />
 
       {/* Featured Destinations */}
