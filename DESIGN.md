@@ -153,7 +153,7 @@ Write like a field note: short, specific, and willing to say what is not true ye
 ## Components
 
 - **Header:** Forest bar, serif wordmark, cream navigation. Menus open on paper. Search is an icon, not a second call to action.
-- **Hero:** Full-bleed photograph, headline low and left, one coral button reading “Find a getaway,” plus the city and audience controls as quiet outlined choices on the photograph. The photograph is a single seasonal image (winter December–February, spring March–May, summer June–August, fall September–November), chosen from the build date in America/Toronto. It is not a carousel.
+- **Hero:** Full-bleed photograph, headline low and left, one coral button reading “Find a getaway,” plus the city and audience controls as quiet outlined choices on the photograph. Each ISO week in America/Toronto shows one recent article photograph that fits the season (winter December–February, spring March–May, summer June–August, fall September–November). A mono line, “This week:” plus the guide title, links to that guide. When no article fits, the seasonal stock photograph is used and that line is omitted. It is not a carousel.
 - **Guide plate:** Photograph, then the title in Fraunces and a mono line for duration. No badge row.
 - **Place plate:** The same structure, with the region in mono.
 - **Article:** Title and meta on the photograph. Excerpt in the margin. Prose with a drop cap. Author name as a line, not an avatar card.

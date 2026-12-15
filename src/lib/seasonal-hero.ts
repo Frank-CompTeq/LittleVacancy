@@ -1,17 +1,9 @@
-import { cacheLife } from 'next/cache';
-
 /**
- * One full-bleed home photograph per season — not a carousel.
- *
- * The month is read inside a cached function so the homepage can stay
- * prerendered. `cacheLife('max')` keeps that choice until the next build.
- * Studio Blogues pushes content to main on Tuesdays and Thursdays, and
- * those pushes rebuild the Hostinger site, so the season switches on its own.
+ * Stock photographs for the four seasons, used when no recent article
+ * image fits the season. Unsplash, the same source as the destination
+ * photos, under the Unsplash License (https://unsplash.com/license).
  *
  * The month is America/Toronto, matching the editorial calendar.
- *
- * Photographs are Unsplash images, the same source as the destination
- * photos, under the Unsplash License (https://unsplash.com/license).
  */
 
 export type Season = 'winter' | 'spring' | 'summer' | 'fall';
@@ -90,13 +82,11 @@ export function monthInToronto(date: Date): number {
   );
 }
 
+export function seasonForMonth(month: number): Season {
+  return seasonalHeroForMonth(month).season;
+}
+
 export function seasonalHeroForMonth(month: number): SeasonalHero {
   const hero = seasonalHeroes.find((entry) => entry.months.includes(month));
   return hero ?? seasonalHeroes[0];
-}
-
-export async function getSeasonalHero(): Promise<SeasonalHero> {
-  'use cache';
-  cacheLife('max');
-  return seasonalHeroForMonth(monthInToronto(new Date()));
 }

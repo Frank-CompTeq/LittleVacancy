@@ -7,7 +7,7 @@ import {
   NewsletterSection,
 } from '@/components/home';
 import { getAllArticles, getAllDestinations, getAllHubCities } from '@/lib/content';
-import { getSeasonalHero } from '@/lib/seasonal-hero';
+import { getHomeHero } from '@/lib/home-hero';
 
 export const metadata: Metadata = {
   alternates: {
@@ -19,7 +19,7 @@ export default async function Home() {
   const articles = getAllArticles();
   const destinations = getAllDestinations();
   const hubCities = getAllHubCities();
-  const hero = await getSeasonalHero();
+  const hero = await getHomeHero();
 
   return (
     <>
@@ -29,6 +29,7 @@ export default async function Home() {
         destinationCount={destinations.length}
         image={hero.src}
         imageAlt={hero.alt}
+        week={hero.article ? { href: hero.article.href, title: hero.article.title } : undefined}
       />
 
       {/* Featured Destinations */}

@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { Button } from '@/components/ui';
 import type { HubCity } from '@/types';
 
@@ -10,6 +11,10 @@ interface HeroProps {
   destinationCount?: number;
   image?: string;
   imageAlt?: string;
+  week?: {
+    href: string;
+    title: string;
+  };
 }
 
 export function Hero({
@@ -17,6 +22,7 @@ export function Hero({
   destinationCount = 0,
   image,
   imageAlt = 'A place LittleVacancy writes about',
+  week,
 }: HeroProps) {
   const [selectedCity, setSelectedCity] = useState('');
   const [audience, setAudience] = useState<'family' | 'couples' | ''>('');
@@ -58,6 +64,17 @@ export function Hero({
             <p className="mt-5 max-w-xl text-lg text-secondary-light/90">
               Two to four day trips across North America.
             </p>
+            {week && (
+              <p className="mt-3 font-index text-xs text-secondary-light">
+                This week:{' '}
+                <Link
+                  href={week.href}
+                  className="underline decoration-secondary-light/50 underline-offset-4 hover:text-accent-light hover:decoration-accent-light"
+                >
+                  {week.title}
+                </Link>
+              </p>
+            )}
 
             <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
               <label htmlFor="hub-city" className="sr-only">Your city</label>
