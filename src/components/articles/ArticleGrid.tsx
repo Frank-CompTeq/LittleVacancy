@@ -19,14 +19,14 @@ export function ArticleGrid({ articles, columns = 3, variant = 'default' }: Arti
     const [featured, ...rest] = articles;
 
     return (
-      <div className="grid lg:grid-cols-2 gap-6">
+      <div className="grid w-full min-w-0 lg:grid-cols-2 gap-6">
         {/* Featured Article */}
-        <div className="lg:row-span-2">
+        <div className="min-w-0 lg:row-span-2">
           <ArticleCard article={featured} variant="featured" />
         </div>
 
         {/* Secondary Articles */}
-        <div className="grid gap-6">
+        <div className="grid min-w-0 gap-6">
           {rest.slice(0, 2).map((article) => (
             <ArticleCard key={article.id} article={article} variant="horizontal" />
           ))}
@@ -36,7 +36,7 @@ export function ArticleGrid({ articles, columns = 3, variant = 'default' }: Arti
   }
 
   return (
-    <div className={`grid grid-cols-1 ${gridCols[columns]} gap-6`}>
+    <div className={`grid w-full min-w-0 grid-cols-1 ${gridCols[columns]} gap-6`}>
       {articles.map((article) => (
         <ArticleCard key={article.id} article={article} />
       ))}

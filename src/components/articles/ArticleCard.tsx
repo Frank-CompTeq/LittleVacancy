@@ -12,9 +12,9 @@ export function ArticleCard({ article, variant = 'default' }: ArticleCardProps) 
   const tall = variant === 'featured';
 
   return (
-    <Link href={`/${slug}`} className="group block h-full">
-      <figure className="plate h-full border border-secondary-dark/40">
-        <div className={`relative overflow-hidden bg-primary ${tall ? 'aspect-[4/5] md:aspect-[4/3] min-h-full' : 'aspect-[16/10]'}`}>
+    <Link href={`/${slug}`} className="group block h-full min-w-0">
+      <figure className="plate h-full min-w-0 border border-secondary-dark/40">
+        <div className={`relative w-full max-w-full overflow-hidden bg-primary ${tall ? 'aspect-[4/5] md:aspect-[4/3]' : 'aspect-[16/10]'}`}>
           <Image
             src={featuredImage}
             alt={featuredImageAlt}
