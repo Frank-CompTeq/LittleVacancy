@@ -1,0 +1,16 @@
+{
+  "id": "st-augustine-fl",
+  "name": "St. Augustine",
+  "region": "Southeast",
+  "country": "USA",
+  "description": "Historic coastal town with a 17th-century Spanish fort, walkable brick streets, and Nights of Lights each winter",
+  "featuredImage": "https://images.unsplash.com/photo-1708544487061-94266f190efe?w=1200",
+  "highlights": [
+    "Nights of Lights",
+    "Castillo de San Marcos",
+    "Lightner Museum",
+    "St. Augustine Lighthouse"
+  ],
+  "bestTimeToVisit": "November-April",
+  "averageTripCost": "$350-600 per person"
+}
