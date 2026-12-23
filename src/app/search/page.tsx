@@ -9,6 +9,7 @@ export const metadata: Metadata = buildPageMetadata({
   title: 'Search guides',
   description: 'Search LittleVacancy guides by place, trip type, or keyword.',
   path: '/search',
+  robots: { index: false, follow: true },
 });
 
 export default function SearchPage({

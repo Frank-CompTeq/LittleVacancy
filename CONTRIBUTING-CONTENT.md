@@ -68,7 +68,8 @@ No other code change is required.
 
 - The guide is listed on the homepage and on `/articles`, newest `publishedAt` first.
 - It appears on its category page (`/category/your-category`), destination page (`/destination/your-destination`), audience page (`/for/family` or `/for/couples`; `both` appears on each), and on departure-city pages whose nearby destinations include that place.
-- `/sitemap.xml` includes `https://littlevacancy.com/your-slug`.
+- `/sitemap.xml` includes `https://littlevacancy.com/your-slug`. Search and empty hub pages stay out of the sitemap.
+- `/llms.txt` and `/feed.xml` pick up the new guide automatically.
 - The page canonical is that same URL. Open Graph and Twitter cards use the meta title, meta description, and featured image.
 - The page emits BlogPosting JSON-LD. If `faqs` has at least one item, it also emits FAQPage JSON-LD.
 
@@ -123,6 +124,8 @@ A new region name on a destination creates `/region/that-slug` and a Destination
 
 `content/authors/littlevacancy-team.json` is the byline used by current guides. To add another author, add a JSON file and point `authorSlug` at its filename. The bio is shown on the guide. Leave `avatar` unset unless the photo is actually of that author.
 
-## Check before you push
+## Check before you open a pull request
 
-`npm run build` reads every article and exits with an error that names the file when frontmatter is missing, a slug does not match, a date is invalid, or `faqs` is shaped wrong. GitHub Actions runs that build on pull requests and on every push to `main`.
+`npm run check:content` verifies required frontmatter and the JSON-LD builders. `npm run build` reads every article and exits with an error that names the file when frontmatter is missing, a slug does not match, a date is invalid, or `faqs` is shaped wrong. GitHub Actions also checks outbound links in the MDX files.
+
+Open a pull request for every content or code change. Do not push directly to `main`. Frank reviews the pull request and merges it after explicit approval.

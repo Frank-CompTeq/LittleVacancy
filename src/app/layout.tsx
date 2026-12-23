@@ -14,6 +14,12 @@ export const metadata: Metadata = {
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
+  alternates: {
+    types: {
+      'application/rss+xml': '/feed.xml',
+      'text/plain': '/llms.txt',
+    },
+  },
   keywords: [
     "weekend getaways",
     "short trips",

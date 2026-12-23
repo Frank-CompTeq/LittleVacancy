@@ -24,5 +24,23 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: Check MDX frontmatter and JSON-LD builders
+        run: npm run check:content
+
       - name: Build
         run: npm run build
+
+      - name: Verify JSON-LD in the production build
+        run: npm run check:content -- --built
+
+      - name: Check links in MDX guides
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --config lychee.toml
+            --verbose
+            --no-progress
+            --cache
+            --max-cache-age 1d
+            './content/articles/*.mdx'
+          fail: true

@@ -28,6 +28,7 @@ export async function generateMetadata({
   }
 
   const description = `Weekend trips to ${destination.name}. ${destination.description}`;
+  const hasArticles = getArticlesByDestination(slug).length > 0;
 
   return buildPageMetadata({
     title: `${destination.name} weekend getaways`,
@@ -35,6 +36,7 @@ export async function generateMetadata({
     path: `/destination/${destination.slug}`,
     image: destination.featuredImage,
     imageAlt: destination.name,
+    ...(hasArticles ? {} : { robots: { index: false, follow: true } }),
   });
 }
 

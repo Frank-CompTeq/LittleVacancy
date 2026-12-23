@@ -5,7 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { PageHeader } from '@/components/shared';
 import { ArticleGrid } from '@/components/articles';
-import { getAllHubCities, getHubCityBySlug, getAllDestinations, getAllArticles, isAudienceSlug } from '@/lib/content';
+import { getAllHubCities, getHubCityBySlug, getAllDestinations, getAllArticles, getArticlesByDestination, isAudienceSlug } from '@/lib/content';
 import { buildPageMetadata, notFoundMetadata } from '@/lib/seo';
 
 export async function generateStaticParams() {
@@ -27,12 +27,16 @@ export async function generateMetadata({
     return notFoundMetadata;
   }
 
+  const nearby = hubCity.nearbyDestinations ?? [];
+  const hasArticles = nearby.some((destinationSlug) => getArticlesByDestination(destinationSlug).length > 0);
+
   return buildPageMetadata({
     title: `Weekend getaways from ${hubCity.name}`,
     description: `Short trips from ${hubCity.name}, ${hubCity.state}, for families and couples.`,
     path: `/from/${hubCity.slug}`,
     image: hubCity.featuredImage,
     imageAlt: hubCity.name,
+    ...(hasArticles ? {} : { robots: { index: false, follow: true } }),
   });
 }
 

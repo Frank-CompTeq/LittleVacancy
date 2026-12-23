@@ -1,0 +1,9 @@
+# Link checker settings for MDX guides.
+# 403/429 are treated as reachable because some publishers block bots.
+# OpenTable often fails automated HTTP/2 checks even when the page is live.
+# Real 404s and other hard failures still fail CI.
+
+max_retries = 3
+timeout = 30
+accept = ["200", "204", "206", "403", "429"]
+exclude = ["https://www\\.opentable\\.com/"]

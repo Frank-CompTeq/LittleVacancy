@@ -155,10 +155,12 @@ npm start
 
 ## SEO Features
 
-- Dynamic sitemap (`/sitemap.xml`)
-- Robots.txt configuration
+- Dynamic sitemap (`/sitemap.xml`) that omits search and empty hubs
+- Robots.txt configuration, including `/_next/static/` and AI search crawler rules
+- `/llms.txt` and RSS 2.0 at `/feed.xml`
 - JSON-LD structured data (Article, FAQ, Breadcrumb)
 - OpenGraph and Twitter meta tags
+- Permanent redirects for leftover WordPress URLs
 
 ## Scripts
 
@@ -167,6 +169,7 @@ npm run dev      # Start development server
 npm run build    # Build for production
 npm run start    # Start production server
 npm run lint     # Run ESLint
+npm run check:content  # Verify MDX frontmatter and JSON-LD builders
 ```
 
 ## License

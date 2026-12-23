@@ -23,10 +23,13 @@ export async function generateMetadata({
     return notFoundMetadata;
   }
 
+  const hasArticles = getArticlesByRegion(region.name).length > 0;
+
   return buildPageMetadata({
     title: `${region.name} getaways`,
     description: `Short trips in the ${region.name}: ${region.destinations.map((destination) => destination.name).join(', ')}.`,
     path: `/region/${region.slug}`,
+    ...(hasArticles ? {} : { robots: { index: false, follow: true } }),
   });
 }
 
