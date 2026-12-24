@@ -27,11 +27,13 @@ export async function generateMetadata({
   }
 
   const description = category.description || `Short ${category.name.toLowerCase()} across North America.`;
+  const hasArticles = getArticlesByCategory(slug).length > 0;
 
   return buildPageMetadata({
     title: category.name,
     description,
     path: `/category/${category.slug}`,
+    ...(hasArticles ? {} : { robots: { index: false, follow: true } }),
   });
 }
 

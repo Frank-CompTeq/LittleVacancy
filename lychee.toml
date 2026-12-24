@@ -1,0 +1,13 @@
+# Link checker settings for MDX guides.
+# 202/403/429 are treated as reachable because some publishers challenge bots.
+# OpenTable, Hilton, and Texas Parks often fail or stall automated checks
+# even when the page is live. Real 404s and other hard failures still fail CI.
+
+max_retries = 3
+timeout = 30
+accept = ["200", "202", "204", "206", "403", "429"]
+exclude = [
+  "https://www\\.opentable\\.com/",
+  "https://www\\.hilton\\.com/",
+  "https://tpwd\\.texas\\.gov/",
+]

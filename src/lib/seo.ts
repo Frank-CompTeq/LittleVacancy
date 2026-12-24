@@ -21,6 +21,7 @@ type PageMetadataInput = {
   publishedTime?: string;
   modifiedTime?: string;
   authors?: string[];
+  robots?: Metadata['robots'];
 };
 
 /**
@@ -38,6 +39,7 @@ export function buildPageMetadata({
   publishedTime,
   modifiedTime,
   authors,
+  robots,
 }: PageMetadataInput): Metadata {
   const shareTitle = `${title} | ${siteConfig.name}`;
   const imageUrl = image || siteConfig.ogImage;
@@ -77,5 +79,6 @@ export function buildPageMetadata({
       description,
       images: [imageUrl],
     },
+    ...(robots ? { robots } : {}),
   };
 }

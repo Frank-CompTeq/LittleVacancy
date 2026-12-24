@@ -1,5 +1,16 @@
 import { MetadataRoute } from 'next';
-import { getAllArticles, getAllCategories, getAllDestinations, getAllHubCities, getAllRegions, AUDIENCES } from '@/lib/content';
+import {
+  getAllArticles,
+  getAllCategories,
+  getAllDestinations,
+  getAllHubCities,
+  getAllRegions,
+  getArticlesByAudience,
+  getArticlesByCategory,
+  getArticlesByDestination,
+  getArticlesByRegion,
+  AUDIENCES,
+} from '@/lib/content';
 import { getSiteUrl } from '@/lib/config';
 
 const baseUrl = getSiteUrl();
@@ -8,12 +19,23 @@ function pageUrl(path: string): string {
   return path === '/' ? baseUrl : `${baseUrl}${path}`;
 }
 
+function hubHasArticles(destinationSlugs: string[] | undefined, articleDestinationSlugs: Set<string>): boolean {
+  if (!destinationSlugs || destinationSlugs.length === 0) return false;
+  return destinationSlugs.some((slug) => articleDestinationSlugs.has(slug));
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const articles = getAllArticles();
-  const categories = getAllCategories();
-  const destinations = getAllDestinations();
-  const hubCities = getAllHubCities();
-  const regions = getAllRegions();
+  const categories = getAllCategories().filter((category) => getArticlesByCategory(category.slug).length > 0);
+  const destinations = getAllDestinations().filter(
+    (destination) => getArticlesByDestination(destination.slug).length > 0
+  );
+  const articleDestinationSlugs = new Set(articles.map((article) => article.destination.slug));
+  const hubCities = getAllHubCities().filter((city) =>
+    hubHasArticles(city.nearbyDestinations, articleDestinationSlugs)
+  );
+  const regions = getAllRegions().filter((region) => getArticlesByRegion(region.name).length > 0);
+  const audiences = AUDIENCES.filter((audience) => getArticlesByAudience(audience.slug).length > 0);
 
   const staticEntries = [
     { path: '/', changeFrequency: 'daily', priority: 1 },
@@ -21,13 +43,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/articles', changeFrequency: 'weekly', priority: 0.9 },
     { path: '/categories', changeFrequency: 'weekly', priority: 0.8 },
     { path: '/from', changeFrequency: 'weekly', priority: 0.8 },
-    { path: '/search', changeFrequency: 'weekly', priority: 0.5 },
     { path: '/about', changeFrequency: 'monthly', priority: 0.5 },
     { path: '/contact', changeFrequency: 'yearly', priority: 0.4 },
     { path: '/newsletter', changeFrequency: 'monthly', priority: 0.4 },
     { path: '/privacy', changeFrequency: 'yearly', priority: 0.3 },
     { path: '/terms', changeFrequency: 'yearly', priority: 0.3 },
-    ...AUDIENCES.map((audience) => ({
+    ...audiences.map((audience) => ({
       path: `/for/${audience.slug}`,
       changeFrequency: 'weekly' as const,
       priority: 0.7,
