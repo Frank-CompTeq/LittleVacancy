@@ -17,6 +17,9 @@
 /.next/
 /out/
 
+# generated Lychee root for root-relative link checks
+/.lychee-root/
+
 # production
 /build
 

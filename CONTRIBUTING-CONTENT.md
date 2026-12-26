@@ -128,6 +128,6 @@ A new region name on a destination creates `/region/that-slug` and a Destination
 
 ## Check before you open a pull request
 
-`npm run check:content` verifies required frontmatter and the JSON-LD builders. `npm run build` reads every article and exits with an error that names the file when frontmatter is missing, a slug does not match, a date is invalid, or `faqs` is shaped wrong. GitHub Actions also checks outbound links in the MDX files.
+`npm run check:content` verifies required frontmatter and the JSON-LD builders. `npm run build` reads every article and exits with an error that names the file when frontmatter is missing, a slug does not match, a date is invalid, or `faqs` is shaped wrong. GitHub Actions also checks outbound links in the MDX files. Root-relative links such as `/destination/savannah-ga` are resolved against the production build, so a missing internal page still fails CI.
 
 Open a pull request for every content or code change. Do not push directly to `main`. Frank reviews the pull request and merges it after explicit approval.
