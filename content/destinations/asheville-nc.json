@@ -7,5 +7,23 @@
   "featuredImage": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200",
   "highlights": ["Biltmore Estate", "Blue Ridge Parkway", "Downtown Arts", "Craft Breweries"],
   "bestTimeToVisit": "April-May, September-October",
-  "averageTripCost": "$450-700 per person"
+  "averageTripCost": "$450-700 per person",
+  "overview": [
+    "Asheville is a mountain weekend with a walkable downtown, the River Arts District, and Biltmore Estate a short drive from Pack Square. In December, many couples come specifically for an Asheville Christmas: candlelight at Biltmore, garden lights, and slower evenings downtown.",
+    "Holiday hours change quickly. Use the Christmas itinerary for December dates, and confirm tickets before you travel."
+  ],
+  "relatedLinks": [
+    {
+      "href": "/christmas-weekend-asheville-couples",
+      "label": "Asheville Christmas weekend for couples"
+    },
+    {
+      "href": "/for/couples",
+      "label": "More couples getaways"
+    },
+    {
+      "href": "/from/atlanta",
+      "label": "Weekend trips from Atlanta"
+    }
+  ]
 }

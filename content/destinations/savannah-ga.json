@@ -7,5 +7,23 @@
   "featuredImage": "https://images.unsplash.com/photo-1587162146766-e06b1189b907?w=1200",
   "highlights": ["Historic District", "Forsyth Park", "River Street", "Ghost Tours"],
   "bestTimeToVisit": "March-May, October-November",
-  "averageTripCost": "$400-600 per person"
+  "averageTripCost": "$400-600 per person",
+  "overview": [
+    "Savannah works as a short trip because the Historic District is compact enough to walk. Couples can spend two days on the squares, Forsyth Park, and River Street without moving the car.",
+    "Start with the practical couples itinerary if that is the weekend you are planning. It covers where to stay, the free DOT shuttle, weekend garage rates, and dinners worth booking ahead."
+  ],
+  "relatedLinks": [
+    {
+      "href": "/perfect-weekend-savannah-couples",
+      "label": "The perfect weekend in Savannah for couples"
+    },
+    {
+      "href": "/for/couples",
+      "label": "More couples getaways"
+    },
+    {
+      "href": "/from/atlanta",
+      "label": "Weekend trips from Atlanta"
+    }
+  ]
 }
