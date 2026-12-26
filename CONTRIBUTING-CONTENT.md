@@ -93,6 +93,8 @@ These are JSON files. The filename, without `.json`, is the slug other files ref
 }
 ```
 
+Optional destination fields: `headline` (page H1), `metaTitle`, `metaDescription`, `overview` (paragraphs), and `relatedLinks` (`{ "href", "label" }` items). Leave them out to keep the default destination title and short description.
+
 A new region name on a destination creates `/region/that-slug` and a Destinations menu item. Regions that have no destination are not linked.
 
 `content/categories/weekend-getaways.json`

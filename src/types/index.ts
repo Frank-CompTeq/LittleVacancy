@@ -34,6 +34,11 @@ export interface Category {
   icon?: string;
 }
 
+export interface DestinationRelatedLink {
+  href: string;
+  label: string;
+}
+
 export interface Destination {
   id: string;
   name: string;
@@ -45,6 +50,13 @@ export interface Destination {
   highlights?: string[];
   bestTimeToVisit?: string;
   averageTripCost?: string;
+  /** Optional H1. Falls back to `name`. */
+  headline?: string;
+  metaTitle?: string;
+  metaDescription?: string;
+  /** Longer on-page copy for the destination hub. */
+  overview?: string[];
+  relatedLinks?: DestinationRelatedLink[];
 }
 
 export interface HubCity {

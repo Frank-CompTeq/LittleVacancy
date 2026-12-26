@@ -7,5 +7,26 @@
   "featuredImage": "https://images.unsplash.com/photo-1518098268026-4e89f1a2cd8e?w=1200",
   "highlights": ["Cathedral Rock", "Bell Rock", "Vortex Sites", "Jeep Tours"],
   "bestTimeToVisit": "March-May, September-November",
-  "averageTripCost": "$600-900 per person"
+  "averageTripCost": "$600-900 per person",
+  "metaTitle": "Sedona Spiritual Retreats and Vortex Weekends",
+  "metaDescription": "Plan a Sedona spiritual retreat or vortex weekend: Airport Mesa, Cathedral Rock, Bell Rock, Boynton Canyon, trailhead parking, and a 3-4 day couples itinerary.",
+  "headline": "Sedona spiritual retreats",
+  "overview": [
+    "Sedona is the Arizona base most people mean when they search for a spiritual retreat or a vortex weekend. Visit Sedona names four best-known vortex sites: Airport Mesa, Cathedral Rock, Bell Rock, and Boynton Canyon. You can visit them on your own or with a local guide.",
+    "Give the trip three or four days if you want a hike, a slower afternoon, and time that is not scheduled around a single trailhead. Spring and fall are the milder seasons. Check current road conditions before you drive, especially if you are coming from Flagstaff."
+  ],
+  "relatedLinks": [
+    {
+      "href": "/sedona-spiritual-retreat",
+      "label": "A Sedona spiritual retreat and vortex weekend"
+    },
+    {
+      "href": "/category/couples-retreats",
+      "label": "Couples retreats"
+    },
+    {
+      "href": "/for/couples",
+      "label": "More couples getaways"
+    }
+  ]
 }

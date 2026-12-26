@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
+import Link from 'next/link';
 import { PageHeader } from '@/components/shared';
 import { ArticleGrid } from '@/components/articles';
 import { getAllCategories, getCategoryBySlug, getArticlesByCategory } from '@/lib/content';
@@ -63,6 +64,19 @@ export default async function CategoryPage({
         <div className="container mx-auto px-4 md:px-8">
           {categoryArticles.length > 0 ? (
             <>
+              {slug === 'couples-retreats' && (
+                <p className="text-gray-700 max-w-3xl mb-8">
+                  For a quieter desert weekend, read the{' '}
+                  <Link href="/sedona-spiritual-retreat" className="text-accent hover:text-accent-dark">
+                    Sedona spiritual retreat and vortex guide
+                  </Link>
+                  , or start from the{' '}
+                  <Link href="/destination/sedona-az" className="text-accent hover:text-accent-dark">
+                    Sedona destination page
+                  </Link>
+                  .
+                </p>
+              )}
               <p className="text-gray-600 mb-8">
                 {categoryArticles.length} {categoryArticles.length === 1 ? 'guide' : 'guides'} available
               </p>

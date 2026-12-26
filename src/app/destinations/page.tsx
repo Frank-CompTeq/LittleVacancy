@@ -6,6 +6,25 @@ import { getAllDestinations, getArticlesByDestination } from '@/lib/content';
 import { buildPageMetadata } from '@/lib/seo';
 import type { Destination } from '@/types';
 
+const STARTING_GUIDES = [
+  {
+    href: '/perfect-weekend-savannah-couples',
+    label: 'The perfect weekend in Savannah for couples',
+  },
+  {
+    href: '/sedona-spiritual-retreat',
+    label: 'A Sedona spiritual retreat and vortex weekend',
+  },
+  {
+    href: '/destination/san-antonio-tx',
+    label: 'San Antonio weekend getaway',
+  },
+  {
+    href: '/christmas-weekend-asheville-couples',
+    label: 'Asheville Christmas weekend for couples',
+  },
+] as const;
+
 export const metadata: Metadata = buildPageMetadata({
   title: 'All Destinations',
   description: 'Weekend getaway destinations across North America that have a page on LittleVacancy.',
@@ -39,6 +58,24 @@ export default function DestinationsPage() {
 
       <section className="section">
         <div className="container mx-auto px-4 md:px-8">
+          <div className="max-w-3xl mb-12">
+            <h2 className="font-display text-2xl md:text-3xl font-medium text-primary mb-4">
+              Guides to open first
+            </h2>
+            <p className="text-gray-700 mb-4">
+              Open a guide if you already know the trip, or keep browsing by region.
+            </p>
+            <ul className="space-y-2">
+              {STARTING_GUIDES.map((guide) => (
+                <li key={guide.href}>
+                  <Link href={guide.href} className="text-accent hover:text-accent-dark">
+                    {guide.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
           {/* Region Navigation */}
           <div className="flex flex-wrap gap-3 mb-12">
             {regions.map((region) => (

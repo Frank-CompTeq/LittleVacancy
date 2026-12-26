@@ -7,5 +7,31 @@
   "featuredImage": "https://images.unsplash.com/photo-1531218150217-54595bc2b934?w=1200",
   "highlights": ["The Alamo", "River Walk", "Pearl District", "Missions"],
   "bestTimeToVisit": "March-April, October-November",
-  "averageTripCost": "$350-550 per person"
+  "averageTripCost": "$350-550 per person",
+  "metaTitle": "San Antonio Weekend Getaway",
+  "metaDescription": "Plan a San Antonio weekend getaway: the River Walk, the Alamo, the Missions, and a family itinerary. About 3 hours from Houston and 4-5 hours from Dallas.",
+  "headline": "San Antonio weekend getaway",
+  "overview": [
+    "San Antonio works as a weekend getaway because downtown is compact. The Alamo, the River Walk, and Market Square sit close enough to cover on foot, and the Spanish colonial missions south of downtown give a second day a clear shape.",
+    "Visit San Antonio places the city about 3 hours from Houston and 4-5 hours from Dallas, with Austin about 1.5 hours away. San Antonio International Airport is about 10 miles from the River Walk. If you stay downtown, you can spend the weekend without moving the car much.",
+    "Families can follow the 2-3 day itinerary below. It starts at the Alamo and the River Walk, then leaves room for SeaWorld, the zoo, or a slower day at the missions."
+  ],
+  "relatedLinks": [
+    {
+      "href": "/family-weekend-san-antonio",
+      "label": "Family weekend in San Antonio"
+    },
+    {
+      "href": "/from/houston",
+      "label": "Weekend trips from Houston"
+    },
+    {
+      "href": "/from/dallas",
+      "label": "Weekend trips from Dallas"
+    },
+    {
+      "href": "/destination/fredericksburg-tx",
+      "label": "Fredericksburg in the Hill Country"
+    }
+  ]
 }

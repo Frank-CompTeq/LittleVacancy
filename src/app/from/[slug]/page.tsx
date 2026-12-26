@@ -92,6 +92,20 @@ export default async function FromCityPage({
             </div>
           </div>
 
+          {(hubCity.slug === 'dallas' || hubCity.slug === 'houston') && (
+            <p className="text-gray-700 max-w-3xl mb-10">
+              A San Antonio weekend getaway is one of the easier drives from {hubCity.name}. Start with the{' '}
+              <Link href="/destination/san-antonio-tx" className="text-accent hover:text-accent-dark">
+                San Antonio weekend getaway page
+              </Link>
+              , then use the{' '}
+              <Link href="/family-weekend-san-antonio" className="text-accent hover:text-accent-dark">
+                family weekend in San Antonio
+              </Link>{' '}
+              if you are traveling with kids.
+            </p>
+          )}
+
           <div className="mb-16">
             <h2 className="font-display text-2xl md:text-3xl font-bold text-primary mb-6">
               Destinations from {hubCity.name}
