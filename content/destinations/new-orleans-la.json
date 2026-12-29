@@ -1,0 +1,15 @@
+{
+  "id": "new-orleans-la",
+  "name": "New Orleans",
+  "region": "Southeast",
+  "country": "USA",
+  "description": "Mississippi River city known for the French Quarter, historic streetcars, and Carnival parades",
+  "featuredImage": "https://images.unsplash.com/photo-1614518257852-bacf8b16c6a9?w=1200",
+  "highlights": [
+    "French Quarter",
+    "Jackson Square",
+    "Mardi Gras",
+    "St. Charles Avenue Streetcar"
+  ],
+  "bestTimeToVisit": "January-February"
+}
