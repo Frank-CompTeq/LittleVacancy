@@ -33,11 +33,15 @@ jobs:
       - name: Verify JSON-LD in the production build
         run: npm run check:content -- --built
 
+      - name: Prepare root-relative link targets
+        run: node scripts/prepare-lychee-root.mjs
+
       - name: Check links in MDX guides
         uses: lycheeverse/lychee-action@v2
         with:
           args: >-
             --config lychee.toml
+            --root-dir ${{ github.workspace }}/.lychee-root
             --verbose
             --no-progress
             --cache

@@ -93,6 +93,8 @@ These are JSON files. The filename, without `.json`, is the slug other files ref
 }
 ```
 
+Optional destination fields: `headline` (page H1), `metaTitle`, `metaDescription`, `overview` (paragraphs), and `relatedLinks` (`{ "href", "label" }` items). Leave them out to keep the default destination title and short description.
+
 A new region name on a destination creates `/region/that-slug` and a Destinations menu item. Regions that have no destination are not linked.
 
 `content/categories/weekend-getaways.json`
@@ -126,6 +128,6 @@ A new region name on a destination creates `/region/that-slug` and a Destination
 
 ## Check before you open a pull request
 
-`npm run check:content` verifies required frontmatter and the JSON-LD builders. `npm run build` reads every article and exits with an error that names the file when frontmatter is missing, a slug does not match, a date is invalid, or `faqs` is shaped wrong. GitHub Actions also checks outbound links in the MDX files.
+`npm run check:content` verifies required frontmatter and the JSON-LD builders. `npm run build` reads every article and exits with an error that names the file when frontmatter is missing, a slug does not match, a date is invalid, or `faqs` is shaped wrong. GitHub Actions also checks outbound links in the MDX files. Root-relative links such as `/destination/savannah-ga` are resolved against the production build, so a missing internal page still fails CI.
 
 Open a pull request for every content or code change. Do not push directly to `main`. Frank reviews the pull request and merges it after explicit approval.

@@ -3,6 +3,7 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import { PageHeader } from '@/components/shared';
 import { ArticleGrid } from '@/components/articles';
+import { DestinationJsonLd } from '@/components/seo';
 import { getAllDestinations, getDestinationBySlug, getArticlesByDestination } from '@/lib/content';
 import { buildPageMetadata, notFoundMetadata } from '@/lib/seo';
 
@@ -27,11 +28,12 @@ export async function generateMetadata({
     return notFoundMetadata;
   }
 
-  const description = `Weekend trips to ${destination.name}. ${destination.description}`;
+  const description =
+    destination.metaDescription || `Weekend trips to ${destination.name}. ${destination.description}`;
   const hasArticles = getArticlesByDestination(slug).length > 0;
 
   return buildPageMetadata({
-    title: `${destination.name} weekend getaways`,
+    title: destination.metaTitle || `${destination.name} weekend getaways`,
     description,
     path: `/destination/${destination.slug}`,
     image: destination.featuredImage,
@@ -53,11 +55,15 @@ export default async function DestinationPage({
   }
 
   const destinationArticles = getArticlesByDestination(slug);
+  const overview = destination.overview ?? [];
+  const relatedLinks = destination.relatedLinks ?? [];
 
   return (
     <>
+      <DestinationJsonLd destination={destination} />
+
       <PageHeader
-        title={destination.name}
+        title={destination.headline || destination.name}
         description={destination.description}
         image={destination.featuredImage}
         imageAlt={destination.name}
@@ -83,6 +89,33 @@ export default async function DestinationPage({
               </p>
             </div>
           </div>
+
+          {overview.length > 0 && (
+            <div className="max-w-3xl mb-12">
+              {overview.map((paragraph) => (
+                <p key={paragraph} className="text-lg text-gray-700 mb-4 last:mb-0">
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+          )}
+
+          {relatedLinks.length > 0 && (
+            <div className="max-w-3xl mb-12">
+              <h2 className="font-display text-2xl font-medium text-primary mb-4">
+                Plan this trip
+              </h2>
+              <ul className="space-y-2">
+                {relatedLinks.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href} className="text-accent hover:text-accent-dark">
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           {/* Articles Section */}
           <div className="mb-12">

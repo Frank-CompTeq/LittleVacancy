@@ -7,7 +7,8 @@
     "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint",
-    "check:content": "node scripts/check-content.mjs"
+    "check:content": "node scripts/check-content.mjs",
+    "check:links:prepare": "node scripts/prepare-lychee-root.mjs"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",

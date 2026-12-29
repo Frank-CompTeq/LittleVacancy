@@ -2,10 +2,15 @@
 # 202/403/429 are treated as reachable because some publishers challenge bots.
 # OpenTable, Hilton, and Texas Parks often fail or stall automated checks
 # even when the page is live. Real 404s and other hard failures still fail CI.
+#
+# Root-relative links such as `/destination/savannah-ga` are resolved against
+# `.lychee-root`, which `scripts/prepare-lychee-root.mjs` fills from `public/`
+# and the production build. A missing page or asset still fails the check.
 
 max_retries = 3
 timeout = 30
 accept = ["200", "202", "204", "206", "403", "429"]
+fallback_extensions = ["html"]
 exclude = [
   "https://www\\.opentable\\.com/",
   "https://www\\.hilton\\.com/",
