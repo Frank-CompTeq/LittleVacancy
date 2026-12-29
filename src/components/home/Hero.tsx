@@ -17,6 +17,11 @@ interface HeroProps {
   };
 }
 
+const heroControl =
+  'min-h-11 border bg-primary/90 px-3 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-light';
+const heroControlIdle = 'border-secondary-light text-secondary-light';
+const heroControlActive = 'border-[#F3C4B0] text-[#F3C4B0]';
+
 export function Hero({
   hubCities = [],
   destinationCount = 0,
@@ -51,38 +56,46 @@ export function Hero({
           sizes="100vw"
         />
       )}
-      <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/55 to-primary/10" />
+      {/* Smooth reading scrim: dense behind the copy, photo still visible at the top. */}
+      <div
+        className="absolute inset-0 bg-[linear-gradient(to_top,#1B3D2F_0%,rgba(27,61,47,0.94)_36%,rgba(27,61,47,0.86)_70%,rgba(27,61,47,0.62)_86%,rgba(27,61,47,0.34)_100%)] md:bg-[linear-gradient(to_top,#1B3D2F_0%,rgba(27,61,47,0.92)_42%,rgba(27,61,47,0.78)_68%,rgba(27,61,47,0.40)_100%)]"
+        aria-hidden="true"
+      />
+      <div
+        className="absolute inset-0 hidden bg-[linear-gradient(to_right,rgba(27,61,47,0.72)_0%,rgba(27,61,47,0.38)_42%,rgba(27,61,47,0.08)_100%)] md:block"
+        aria-hidden="true"
+      />
 
       <div className="relative z-10 flex min-h-[70vh] items-end">
         <div className="container mx-auto px-4 md:px-8 pb-10 md:pb-14 pt-28">
-          <div className="max-w-3xl">
+          <div className="max-w-3xl [text-shadow:0_1px_10px_rgba(15,42,31,0.55)]">
             <h1 className="font-display text-5xl md:text-6xl lg:text-7xl font-medium leading-[0.95] text-secondary-light">
               Discover your next
               <br />
-              <span className="text-accent-light">little escape</span>
+              <span className="text-[#F3C4B0]">little escape</span>
             </h1>
-            <p className="mt-5 max-w-xl text-lg text-secondary-light/90">
+            <p className="mt-5 max-w-xl text-lg text-secondary-light">
               Two to four day trips across North America.
             </p>
             {week && (
-              <p className="mt-3 font-index text-xs text-secondary-light">
+              <p className="mt-3 font-index text-sm font-medium text-secondary-light">
                 This week:{' '}
                 <Link
                   href={week.href}
-                  className="underline decoration-secondary-light/50 underline-offset-4 hover:text-accent-light hover:decoration-accent-light"
+                  className="text-[#F3C4B0] underline decoration-[#F3C4B0]/80 underline-offset-4 hover:text-secondary-light hover:decoration-secondary-light"
                 >
                   {week.title}
                 </Link>
               </p>
             )}
 
-            <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
+            <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center [text-shadow:none]">
               <label htmlFor="hub-city" className="sr-only">Your city</label>
               <select
                 id="hub-city"
                 value={selectedCity}
                 onChange={(e) => setSelectedCity(e.target.value)}
-                className="min-h-11 bg-transparent border border-secondary-light/40 px-3 py-2 text-secondary-light focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-light"
+                className={`${heroControl} ${heroControlIdle}`}
               >
                 <option value="" className="text-primary">Your departure city</option>
                 {hubCities.map((city) => (
@@ -97,10 +110,8 @@ export function Hero({
                   type="button"
                   aria-pressed={audience === 'family'}
                   onClick={() => toggleAudience('family')}
-                  className={`min-h-11 px-3 border text-sm ${
-                    audience === 'family'
-                      ? 'border-accent-light text-accent-light'
-                      : 'border-secondary-light/40 text-secondary-light'
+                  className={`${heroControl} text-sm font-medium ${
+                    audience === 'family' ? heroControlActive : heroControlIdle
                   }`}
                 >
                   Families
@@ -109,10 +120,8 @@ export function Hero({
                   type="button"
                   aria-pressed={audience === 'couples'}
                   onClick={() => toggleAudience('couples')}
-                  className={`min-h-11 px-3 border text-sm ${
-                    audience === 'couples'
-                      ? 'border-accent-light text-accent-light'
-                      : 'border-secondary-light/40 text-secondary-light'
+                  className={`${heroControl} text-sm font-medium ${
+                    audience === 'couples' ? heroControlActive : heroControlIdle
                   }`}
                 >
                   Couples
@@ -124,7 +133,7 @@ export function Hero({
               </Button>
             </div>
 
-            <p className="mt-6 font-index text-xs text-secondary-light/80">
+            <p className="mt-6 font-index text-sm font-medium text-secondary-light">
               {destinationCount} {destinationCount === 1 ? 'destination' : 'destinations'} · 2–4 day trips
             </p>
           </div>
