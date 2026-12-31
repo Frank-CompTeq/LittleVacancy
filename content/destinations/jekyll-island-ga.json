@@ -1,0 +1,14 @@
+{
+  "id": "jekyll-island-ga",
+  "name": "Jekyll Island",
+  "region": "Southeast",
+  "country": "USA",
+  "description": "Georgia barrier island and state park with Driftwood Beach, a Gilded Age historic district, and the Georgia Sea Turtle Center",
+  "featuredImage": "https://images.unsplash.com/photo-1521158422-e44de3484714?w=1200",
+  "highlights": [
+    "Driftwood Beach",
+    "Island Treasures",
+    "Georgia Sea Turtle Center",
+    "Jekyll Island Historic District"
+  ]
+}
