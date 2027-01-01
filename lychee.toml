@@ -15,4 +15,5 @@ exclude = [
   "https://www\\.opentable\\.com/",
   "https://www\\.hilton\\.com/",
   "https://tpwd\\.texas\\.gov/",
+  "https://shop\\.cafedumonde\\.com/",
 ]
